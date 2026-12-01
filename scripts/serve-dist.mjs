@@ -51,18 +51,19 @@ async function resolveFile(pathname) {
   return null;
 }
 
+/** Firebase evalúa los `regex` de headers y redirects como coincidencia completa (RE2 FullMatch). */
+const fullMatch = (regex, path) => new RegExp(`^(?:${regex})$`).test(path);
+
 const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url ?? '/', 'http://localhost');
   const headers = {};
   for (const rule of hosting.headers ?? []) {
-    if (rule.regex && new RegExp(rule.regex).test(pathname)) {
+    if (rule.regex && fullMatch(rule.regex, pathname)) {
       for (const { key, value } of rule.headers) headers[key] = value;
     }
   }
 
-  const redirect = (hosting.redirects ?? []).find(
-    (r) => r.regex && new RegExp(r.regex).test(pathname),
-  );
+  const redirect = (hosting.redirects ?? []).find((r) => r.regex && fullMatch(r.regex, pathname));
   let location = redirect?.destination;
   if (!location && hosting.trailingSlash === false && pathname.length > 1 && pathname.endsWith('/'))
     location = pathname.slice(0, -1);

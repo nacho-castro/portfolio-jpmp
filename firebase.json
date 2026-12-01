@@ -79,7 +79,7 @@
         ]
       },
       {
-        "regex": "^/img/",
+        "regex": "^/img/.*$",
         "headers": [
           {
             "key": "Cache-Control",
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "regex": "[.](ico|png|jpg|webmanifest|txt|xml)$",
+        "regex": "^.*[.](ico|png|jpg|webmanifest|txt|xml)$",
         "headers": [
           {
             "key": "Cache-Control",
