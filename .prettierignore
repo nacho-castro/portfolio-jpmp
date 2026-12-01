@@ -1,0 +1,5 @@
+dist
+.angular
+src/app/core/images.generated.ts
+firebase.json
+package-lock.json

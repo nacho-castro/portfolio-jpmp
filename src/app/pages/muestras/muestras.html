@@ -1,0 +1,57 @@
+<div class="container">
+  <header class="page-header">
+    <p class="eyebrow">Exposiciones</p>
+    <h1>Muestras de arte</h1>
+    <div class="prose">
+      <p class="lead">
+        En 2012 comencé con la muestra
+        <strong><em>G.I.R: Geografías Interiores Reconstrucción</em></strong
+        >, en la que expuse obras, archivos, fotografías, textos, relatos, cartas y documentos que
+        fui recopilando a lo largo de mis años de búsqueda de mi identidad. La muestra fue pasando
+        desde mi nombre adoptivo, Carolina Sala, hasta que, dibujando un retrato en el que estaba la
+        mano de mi madre y la mía de bebita, me encontré con mi verdadera identidad firmando como
+        Jorgelina Paula Molina Planas por primera vez.
+      </p>
+      <p>
+        La Muestra G.I.R fue expuesta en Casa della Memoria (Roma), Museo de San Fernando, Casa de
+        la Memoria de Pilar, Casa de San Ginés, Biblioteca Nacional de Buenos Aires y el Palacio
+        Otamendi en San Fernando, con visitas de escuelas, docentes, jóvenes y adultos, además de
+        una conferencia en la Universidad de Limoges, Francia.
+      </p>
+    </div>
+  </header>
+
+  @for (muestra of muestras; track muestra.id) {
+    @defer (on immediate; hydrate on viewport) {
+      <section class="muestra defer-render" [attr.aria-labelledby]="'muestra-' + muestra.id">
+        <div class="muestra__head">
+          <h2 [id]="'muestra-' + muestra.id">{{ muestra.title }}</h2>
+          @if (muestra.place) {
+            <p class="muestra__place">{{ muestra.place }}</p>
+          }
+          @if (muestra.description) {
+            <p class="muestra__desc text-justify">{{ muestra.description }}</p>
+          }
+        </div>
+
+        <ul class="muestra__grid">
+          @for (img of muestra.images; track img.key; let i = $index) {
+            <li>
+              <button type="button" class="muestra__zoom" (click)="lightbox.open(i)">
+                <span class="visually-hidden">Ampliar imagen {{ i + 1 }}: </span>
+                <app-art-image
+                  [src]="img.key"
+                  [alt]="img.alt"
+                  fit="cover"
+                  sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 92vw"
+                />
+              </button>
+            </li>
+          }
+        </ul>
+
+        <app-lightbox #lightbox [items]="muestra.lightbox" [label]="muestra.title" />
+      </section>
+    }
+  }
+</div>

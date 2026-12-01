@@ -1,0 +1,76 @@
+<div class="container">
+  <header class="page-header taller-hero">
+    <div>
+      <p class="eyebrow">Taller de arte JPMP</p>
+      <h1>Clases de arte para niños, jóvenes y adultos</h1>
+      <div class="prose">
+        <p class="lead">
+          Desde pequeña, el arte me acompañó a recorrer un camino de búsqueda de mis raíces, y es
+          por eso que quiero compartir lo que significa la creatividad y el poder del arte para
+          expresarnos libremente.
+        </p>
+        <p>
+          En mis clases transmito herramientas plásticas para que cada alumno encuentre su propio
+          lenguaje artístico y al mismo tiempo disfrute, juegue, descubra y despliegue su potencial
+          más auténtico desde la libertad. El camino del arte es infinito y sus posibilidades son
+          muy amplias, por eso busco los elementos necesarios para que cada uno elija su propio
+          camino.
+        </p>
+      </div>
+    </div>
+    <app-art-image
+      class="taller-hero__img"
+      src="taller/pintar"
+      alt="Jorgelina pintando un cuadro de colores en el atril de su taller."
+      sizes="(min-width: 64rem) 28rem, 92vw"
+      priority
+    />
+  </header>
+
+  <section class="info" aria-labelledby="clases-title">
+    <h2 id="clases-title">Clases personalizadas</h2>
+    <p class="text-justify">
+      Las clases son personalizadas e individuales, para ir desarrollando tus propias búsquedas e
+      intereses y así puedas encontrar tu propio estilo. En caso de que haya varios alumnos, será
+      acordado por edad, días y horarios en común. Comenzamos con técnicas de dibujo, línea, forma y
+      composición, para luego continuar con paleta de color y círculo cromático. Todo esto
+      inspirándonos en diferentes artistas de la historia del arte, y utilizando diferentes técnicas
+      y materiales que iremos explorando juntos en cada clase.
+    </p>
+    <ul class="features">
+      <li><strong>Modalidad:</strong> online o presencial.</li>
+      <li><strong>Lugar:</strong> mi taller en San Fernando, Buenos Aires.</li>
+      <li>
+        <strong>Formato:</strong> clases individuales (si coinciden edad, días y horarios, pueden
+        ser grupales).
+      </li>
+    </ul>
+    <a class="btn" [href]="whatsapp" target="_blank" rel="noopener noreferrer">
+      <app-icon name="whatsapp" /> Consultar por WhatsApp
+      <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+    </a>
+  </section>
+
+  @defer (on immediate; hydrate on viewport) {
+    <section class="defer-render" aria-labelledby="talleres-title">
+      <h2 id="talleres-title" class="visually-hidden">Talleres por edad</h2>
+      <div class="talleres">
+        @for (taller of talleres; track taller.audience) {
+          <article class="taller">
+            <app-art-image
+              class="taller__img"
+              [src]="taller.image"
+              [alt]="taller.alt"
+              fit="cover"
+              sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 40vw, 92vw"
+            />
+            <div class="taller__body">
+              <h3>Taller de {{ taller.audience.toLowerCase() }}</h3>
+              <p class="text-justify">{{ taller.description }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+</div>

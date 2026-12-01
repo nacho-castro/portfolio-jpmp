@@ -1,0 +1,32 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <p class="footer__name">{{ site.artist }}</p>
+      <p class="footer__meta">Artista visual · Taller de arte JPMP</p>
+      <p class="footer__meta">
+        <app-icon name="location" />
+        {{ site.location.locality }}, {{ site.location.region }} · Clases presenciales y online
+      </p>
+      <a class="btn btn--sm" [href]="whatsapp" target="_blank" rel="noopener noreferrer">
+        <app-icon name="whatsapp" /> Consultas por WhatsApp
+        <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+      </a>
+    </div>
+
+    <div>
+      <p class="footer__title" id="footer-social">Seguime en redes</p>
+      <ul class="footer__social" aria-labelledby="footer-social">
+        @for (social of socials; track social.name) {
+          <li>
+            <a [href]="social.url" target="_blank" rel="noopener noreferrer me">
+              <app-icon [name]="social.icon" />
+              <span class="visually-hidden">{{ social.name }} (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <p class="container footer__copy">© {{ year }} JPMP · {{ site.artist }}</p>
+</footer>

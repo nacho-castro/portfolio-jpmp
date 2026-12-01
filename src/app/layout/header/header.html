@@ -1,0 +1,36 @@
+<header class="header">
+  <div class="header__inner container">
+    <a routerLink="/" class="header__logo" aria-label="JPMP, Arte con vos: ir al inicio">
+      <app-art-image src="logo" alt="" [displayWidth]="92" loading="eager" />
+    </a>
+
+    <button
+      type="button"
+      class="header__toggle"
+      (click)="toggle()"
+      [attr.aria-expanded]="open()"
+      aria-controls="main-nav"
+    >
+      <app-icon [name]="open() ? 'close' : 'menu'" />
+      <span class="visually-hidden">{{ open() ? 'Cerrar menú' : 'Abrir menú' }}</span>
+    </button>
+
+    <nav id="main-nav" class="header__nav" [class.is-open]="open()" aria-label="Principal">
+      <ul class="header__list">
+        @for (item of items; track item.path) {
+          <li>
+            <a
+              class="header__link"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              ariaCurrentWhenActive="page"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

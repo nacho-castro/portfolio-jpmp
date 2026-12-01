@@ -1,0 +1,15 @@
+# Sitio público de portfolio: se permite el rastreo a buscadores y asistentes de IA
+# (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, Google-Extended, etc.)
+# para que la obra y el taller aparezcan en resultados y respuestas.
+# Para excluir el entrenamiento de modelos de IA, descomentar el bloque de abajo.
+
+User-agent: *
+Allow: /
+
+# User-agent: GPTBot
+# User-agent: ClaudeBot
+# User-agent: Google-Extended
+# User-agent: CCBot
+# Disallow: /
+
+Sitemap: https://jorgelinapmp.com.ar/sitemap.xml

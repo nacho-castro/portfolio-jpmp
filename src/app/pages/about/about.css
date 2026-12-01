@@ -1,0 +1,277 @@
+/* Biografía con formato enciclopédico: ficha lateral, índice, miniaturas con epígrafe. */
+
+.bio {
+  --wiki-border: #c8ccd1;
+  --wiki-bg: #f8f9fa;
+  --wiki-link: #3366cc; /* 5.0:1 sobre blanco */
+
+  max-inline-size: 64rem;
+  padding-block-start: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.bio__header {
+  margin-block-end: 1.25rem;
+  border-block-end: 1px solid var(--wiki-border);
+}
+
+.bio__header h1 {
+  margin: 0;
+  font-weight: 500;
+}
+
+.bio__subtitle {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* --- Enlaces dentro del artículo ---------------------------------------- */
+
+.bio a {
+  color: var(--wiki-link);
+  text-decoration: underline;
+  text-decoration-color: rgb(51 102 204 / 0.35);
+}
+
+.bio a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* --- Ficha (infobox) ----------------------------------------------------- */
+
+.infobox {
+  float: right;
+  clear: right;
+  inline-size: 21rem;
+  margin: 0 0 1.25rem 1.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--wiki-border);
+  background: var(--wiki-bg);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.infobox__title {
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.infobox__figure {
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.infobox__figure figcaption {
+  margin-block-start: 0.35rem;
+}
+
+.infobox__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.infobox__table th,
+.infobox__table td {
+  padding: 0.3rem 0.35rem;
+  vertical-align: top;
+  text-align: start;
+}
+
+.infobox__table th[scope='row'] {
+  inline-size: 38%;
+  font-weight: 600;
+}
+
+.infobox__table caption {
+  padding-block: 0.35rem;
+  background: #eaecf0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.infobox__table + .infobox__table {
+  margin-block-start: 0.5rem;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* --- Introducción e índice ---------------------------------------------- */
+
+.bio__intro {
+  display: block;
+}
+
+.bio__intro p {
+  margin-block: 0 1rem;
+}
+
+.toc {
+  display: inline-block;
+  min-inline-size: 16rem;
+  margin-block: 0.5rem 1.5rem;
+  padding: 0.75rem 1.25rem 0.75rem 1rem;
+  border: 1px solid var(--wiki-border);
+  background: var(--wiki-bg);
+  font-size: 0.92rem;
+}
+
+.toc__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc ol ol {
+  padding-inline-start: 1.5rem;
+}
+
+.toc li {
+  margin-block: 0.15rem;
+}
+
+.toc a {
+  text-decoration: none;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.toc__num {
+  display: inline-block;
+  min-inline-size: 1.75rem;
+  color: var(--color-text);
+}
+
+/* --- Secciones ------------------------------------------------------------ */
+
+.bio__section {
+  clear: right;
+  margin-block-start: 2rem;
+}
+
+.bio__section h2 {
+  margin: 0 0 1rem;
+  padding-block-end: 0.2rem;
+  border-block-end: 1px solid var(--wiki-border);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.75rem);
+}
+
+.bio__section h3 {
+  clear: left; /* no quedar al lado de una miniatura flotada a la izquierda */
+  margin: 1.5rem 0 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.bio__section p {
+  margin-block: 0 1rem;
+}
+
+h2[id],
+h3[id] {
+  scroll-margin-block-start: 6rem;
+}
+
+.bio__list {
+  padding-inline-start: 1.25rem;
+}
+
+.bio__list li {
+  margin-block: 0.35rem;
+}
+
+/* --- Miniaturas con epígrafe ---------------------------------------------- */
+
+.thumb {
+  inline-size: 13rem;
+  margin: 0.25rem 0 1rem;
+  padding: 3px;
+  border: 1px solid var(--wiki-border);
+  background: var(--wiki-bg);
+}
+
+.thumb--right {
+  float: right;
+  clear: right;
+  margin-inline-start: 1.5rem;
+}
+
+.thumb--left {
+  float: left;
+  clear: left;
+  margin-inline-end: 1.5rem;
+}
+
+.thumb--wide {
+  inline-size: 20rem;
+}
+
+.thumb__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 3px;
+}
+
+.thumb:has(.thumb__pair) {
+  inline-size: 18rem;
+}
+
+figcaption {
+  padding: 0.35rem 0.25rem 0.2rem;
+  color: var(--color-text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* --- Celular: la ficha va después del primer párrafo, sin flotantes ---- */
+
+@media (max-width: 47.99rem) {
+  .bio__intro {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bio__intro > * {
+    order: 2;
+  }
+
+  .bio__intro > .bio__lead {
+    order: 0;
+  }
+
+  .bio__intro > .infobox {
+    order: 1;
+    float: none;
+    inline-size: 100%;
+    margin: 0 0 1.25rem;
+  }
+
+  .toc {
+    align-self: stretch;
+  }
+
+  .thumb,
+  .thumb--wide,
+  .thumb:has(.thumb__pair) {
+    float: none;
+    inline-size: min(100%, 20rem);
+    margin: 0.5rem auto 1.25rem;
+  }
+}

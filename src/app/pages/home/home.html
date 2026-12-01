@@ -1,0 +1,81 @@
+<app-carousel [slides]="slides" label="Obras destacadas" />
+
+<section class="intro container" aria-labelledby="home-title">
+  <app-art-image
+    class="intro__photo"
+    src="profile"
+    alt="Retrato de Jorgelina Paula Molina Planas sonriendo, sentada en un sillón rojo."
+    [displayWidth]="200"
+    fit="cover"
+  />
+  <div class="intro__text">
+    <p class="eyebrow">Artista visual · Profesora Nacional de Bellas Artes</p>
+    <h1 id="home-title">{{ site.artist }}</h1>
+    <blockquote class="intro__quote">
+      <p>
+        «Toda mi obra refleja este proceso de búsqueda constante de mi verdadera identidad, y por
+        eso la diversidad de técnicas y estilos… Esta búsqueda continúa, es un camino largo, al que
+        todos estamos llamados como seres humanos: reencontrarnos con nuestra historia, con nuestras
+        raíces, con nuestro SER.»
+      </p>
+    </blockquote>
+    <div class="actions">
+      <a class="btn" routerLink="/obras">Ver obras</a>
+      <a class="btn btn--outline" routerLink="/taller">Taller de arte</a>
+    </div>
+  </div>
+</section>
+
+@defer (on immediate; hydrate on viewport) {
+  <section class="section container defer-render" aria-labelledby="explore-title">
+    <h2 id="explore-title" class="visually-hidden">Explorá el sitio</h2>
+    <ul class="cards">
+      @for (item of highlights; track item.link) {
+        <li class="card">
+          <!-- Imágenes decorativas: se cargan al acercarse, sin competir con la carga inicial. -->
+          @defer (on viewport) {
+            <app-art-image
+              class="card__img"
+              [src]="item.image"
+              alt=""
+              fit="cover"
+              [position]="item.position"
+              sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 45vw, 90vw"
+            />
+          } @placeholder {
+            <div class="card__img"></div>
+          }
+          <div class="card__body">
+            <h3 class="card__title">
+              <a class="card__link" [routerLink]="item.link">{{ item.title }}</a>
+            </h3>
+            <p>{{ item.text }}</p>
+            <span class="card__more" aria-hidden="true">Ver más →</span>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="section container video-section defer-render" aria-labelledby="video-title">
+    <div class="video-section__player">
+      @defer (on viewport) {
+        <app-video-facade
+          [videoId]="site.youtubeVideoId"
+          title="Biografía de Jorgelina Paula Molina Planas"
+          thumbnail="video/biografia"
+        />
+      } @placeholder {
+        <div class="video-placeholder"></div>
+      }
+    </div>
+    <div class="video-section__text">
+      <h2 id="video-title">Mi biografía en video</h2>
+      <p class="lead text-justify">
+        Esta es mi biografía sintetizada, para que puedan comprender cómo fui armando mi historia y
+        cómo me fui encontrando con mi verdadera identidad.
+      </p>
+      <a class="btn btn--outline" routerLink="/about">Leer mi historia</a>
+    </div>
+  </section>
+}

@@ -1,0 +1,361 @@
+<article class="container bio">
+  <header class="bio__header">
+    <h1>Jorgelina Paula Molina Planas</h1>
+    <p class="bio__subtitle">Artista visual y Profesora Nacional de Bellas Artes argentina</p>
+  </header>
+
+  <div class="bio__intro">
+    <!-- Ficha biográfica (infobox) -->
+    <aside class="infobox" aria-labelledby="infobox-title">
+      <p class="infobox__title" id="infobox-title">Jorgelina Paula Molina Planas</p>
+      <figure class="infobox__figure">
+        <app-art-image
+          src="profile2"
+          alt="Jorgelina sentada en un sillón rojo, sonriendo, con un saco verde."
+          sizes="(min-width: 48rem) 20rem, 90vw"
+          priority
+        />
+        <figcaption>Retrato de la artista.</figcaption>
+      </figure>
+      <table class="infobox__table">
+        <caption>
+          Información personal
+        </caption>
+        <tbody>
+          <tr>
+            <th scope="row">Nombre de nacimiento</th>
+            <td>Jorgelina Paula Planas</td>
+          </tr>
+          <tr>
+            <th scope="row">Otros nombres</th>
+            <td>Carolina María Sala <span class="muted">(nombre adoptivo, 1977–2010)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Nacionalidad</th>
+            <td>Argentina</td>
+          </tr>
+          <tr>
+            <th scope="row">Padres</th>
+            <td>José María Molina<br />Cristina Isabel Planas</td>
+          </tr>
+          <tr>
+            <th scope="row">Familiares</th>
+            <td>
+              Damián <span class="muted">(hermano)</span><br />
+              Ana Taleb de Molina <span class="muted">(abuela paterna)</span><br />
+              Eva Segovia de Planas <span class="muted">(abuela materna)</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="infobox__table">
+        <caption>
+          Información profesional
+        </caption>
+        <tbody>
+          <tr>
+            <th scope="row">Ocupación</th>
+            <td>Artista visual, docente</td>
+          </tr>
+          <tr>
+            <th scope="row">Formación</th>
+            <td>Profesora Nacional de Bellas Artes <span class="muted">(1999)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Técnicas</th>
+            <td>Collage, técnica mixta, fotografía, instalación</td>
+          </tr>
+          <tr>
+            <th scope="row">Obra destacada</th>
+            <td>
+              <a routerLink="/muestras">Muestra G.I.R.</a> <span class="muted">(desde 2012)</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Taller</th>
+            <td>
+              <a routerLink="/taller">JPMP</a>
+              <span class="muted">(desde 2006, San Fernando)</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Redes</th>
+            <td>
+              <a [href]="site.linktreeUrl" target="_blank" rel="noopener noreferrer"
+                >linktr.ee/jorgelinapmp<span class="visually-hidden">
+                  (se abre en una pestaña nueva)</span
+                ></a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </aside>
+
+    <p class="bio__lead text-justify">
+      <strong>Jorgelina Paula Molina Planas</strong>, conocida también por la firma de su taller,
+      <strong>JPMP</strong>, es una artista visual y profesora nacional de
+      <app-wiki-link article="Bellas_artes">bellas artes</app-wiki-link> argentina. Hija de
+      militantes
+      <app-wiki-link article="Detenidos_desaparecidos_por_el_terrorismo_de_Estado_en_Argentina"
+        >desaparecidos</app-wiki-link
+      >
+      —su padre fue fusilado en 1974 y su madre desapareció en 1977—, fue adoptada a los tres años y
+      medio con el nombre de Carolina María Sala. En 1984 se convirtió en la nieta restituida n.º
+      25.
+    </p>
+    <p class="text-justify">
+      Su obra, que recorre el collage, la técnica mixta, la fotografía y la instalación, gira en
+      torno a la búsqueda y la reconstrucción de su identidad, eje de la muestra
+      <em>G.I.R. (Geografías Interiores Reconstrucción)</em>. Ha expuesto en espacios y centros
+      culturales de Buenos Aires, Roma y Francia. Desde 2006 dirige su propio taller de arte en San
+      Fernando, provincia de Buenos Aires, y desde 2020 también dicta clases online.
+    </p>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 class="toc__title" id="toc-title">Contenido</h2>
+      <ol>
+        @for (entry of toc; track entry.id; let i = $index) {
+          <li>
+            <a routerLink="/about" [fragment]="entry.id"
+              ><span class="toc__num">{{ i + 1 }}</span> {{ entry.label }}</a
+            >
+            @if (entry.children) {
+              <ol>
+                @for (child of entry.children; track child.id; let j = $index) {
+                  <li>
+                    <a routerLink="/about" [fragment]="child.id"
+                      ><span class="toc__num">{{ i + 1 }}.{{ j + 1 }}</span> {{ child.label }}</a
+                    >
+                  </li>
+                }
+              </ol>
+            }
+          </li>
+        }
+      </ol>
+    </nav>
+  </div>
+
+  @defer (on immediate; hydrate on viewport) {
+    <section class="bio__section" aria-labelledby="biografia">
+      <h2 id="biografia">Biografía</h2>
+
+      <h3 id="familia">Familia de origen</h3>
+      <figure class="thumb thumb--right">
+        <div class="thumb__pair">
+          <app-art-image
+            src="familia/papa"
+            alt="Retrato en blanco y negro de José María Molina."
+            sizes="9rem"
+          />
+          <app-art-image
+            src="familia/mama"
+            alt="Retrato en blanco y negro de Cristina Isabel Planas."
+            sizes="9rem"
+          />
+        </div>
+        <figcaption>
+          Sus padres, José María Molina (Santa Fe, 1940 – 1974) y Cristina Isabel Planas (Paraná,
+          1944).
+        </figcaption>
+      </figure>
+      <p class="text-justify">
+        Sus padres, José María Molina, nacido el 7 de febrero de 1940 en Santa Fe, y Cristina Isabel
+        Planas, nacida el 31 de julio de 1944 en Paraná, se conocieron en la Facultad de
+        Arquitectura de Rosario y militaron en el
+        <app-wiki-link article="Partido_Revolucionario_de_los_Trabajadores_(Argentina)"
+          >PRT</app-wiki-link
+        >-<app-wiki-link article="Ejército_Revolucionario_del_Pueblo_(Argentina)">ERP</app-wiki-link
+        >.
+      </p>
+      <p class="text-justify">
+        El 12 de agosto de 1974, José María Molina fue fusilado en Capilla del Rosario, Catamarca,
+        junto a otros compañeros, en el hecho conocido como la
+        <app-wiki-link article="Masacre_de_Capilla_del_Rosario"
+          >masacre de Capilla del Rosario</app-wiki-link
+        >. El 15 de mayo de 1977, durante la última
+        <app-wiki-link article="Proceso_de_Reorganización_Nacional"
+          >dictadura cívico-militar</app-wiki-link
+        >, su madre desapareció en Lanús: Jorgelina, que tenía entonces tres años y medio, estaba
+        con ella cuando se la llevaron.
+      </p>
+
+      <h3 id="adopcion">Adopción y restitución</h3>
+      <p class="text-justify">
+        El 11 de octubre de 1977 fue adoptada por la familia Sala, que le cambió el nombre por el de
+        Carolina María Sala. Con esa familia pasó su infancia y adolescencia, y estudió en el
+        Colegio Labardén de San Isidro. En 1984 se convirtió en la nieta restituida n.º 25. Con los
+        años comenzó a cuestionarse sobre su verdadera identidad; según la propia artista, fue el
+        arte lo que la ayudó a descubrir su historia.
+      </p>
+
+      <h3 id="cartas">Las cartas de su abuela</h3>
+      <figure class="thumb thumb--right">
+        <app-art-image
+          src="familia/abuela"
+          alt="Retrato de una mujer mayor con anteojos, sonriendo."
+          sizes="10rem"
+        />
+        <figcaption>Ana Taleb de Molina, su abuela paterna.</figcaption>
+      </figure>
+      <p class="text-justify">
+        Su abuela paterna, Ana Taleb de Molina, la buscó por todo el mundo junto con
+        <app-wiki-link article="Abuelas_de_Plaza_de_Mayo">Abuelas de Plaza de Mayo</app-wiki-link>
+        y otros organismos de derechos humanos, enviando su fotografía a distintos medios. Exiliada
+        en Suecia junto a otro de sus hijos, Fernando Molina, le escribió cartas para cada uno de
+        sus cumpleaños y conservó copias originales de todas ellas hasta su muerte.
+      </p>
+      <figure class="thumb thumb--left">
+        <app-art-image
+          src="familia/carta"
+          alt="Sobre de correo aéreo con sellos y una dirección escrita a mano."
+          sizes="13rem"
+        />
+        <figcaption>Una de las cartas enviadas por su abuela desde Suecia.</figcaption>
+      </figure>
+      <p class="text-justify">
+        Esas cartas nunca le fueron entregadas por su familia adoptiva. En 2011, un primo de la
+        familia Molina viajó a Suecia y le trajo dos valijas con las cartas originales, en las que
+        encontró fotografías y descripciones de sus padres, y recuerdos de su abuela de cuando ella
+        era bebé. Las cartas forman parte de la muestra G.I.R., junto con archivos y fotografías que
+        la artista recopiló más tarde.
+      </p>
+
+      <h3 id="reencuentro">Reencuentro con su familia biológica</h3>
+      <figure class="thumb thumb--right thumb--wide">
+        <app-art-image
+          src="familia/damian"
+          alt="Hoja de contactos con fotografías en blanco y negro de un hombre y una mujer."
+          sizes="(min-width: 48rem) 20rem, 90vw"
+        />
+        <figcaption>Junto a su hermano Damián.</figcaption>
+      </figure>
+      <p class="text-justify">
+        En mayo de 1996 se reencontró con su hermano Damián y con su familia biológica: tíos, primos
+        y su abuela materna, Eva Segovia de Planas, que falleció poco después de ese encuentro.
+      </p>
+
+      <h3 id="formacion">Formación y vida religiosa</h3>
+      <figure class="thumb thumb--right">
+        <app-art-image
+          src="familia/damian2"
+          alt="Un hombre y una mujer sonríen sosteniendo dos grabados enmarcados frente a un mural colorido."
+          sizes="(min-width: 48rem) 15rem, 90vw"
+        />
+        <figcaption>Con Damián y dos obras enmarcadas.</figcaption>
+      </figure>
+      <p class="text-justify">
+        Continuó sus estudios de bellas artes y durante seis años fue religiosa de la congregación
+        de las
+        <app-wiki-link article="Esclavas_del_Sagrado_Corazón"
+          >Esclavas del Sagrado Corazón de Jesús</app-wiki-link
+        >. Desde allí emprendió un largo camino de búsqueda de su familia y de los lugares que
+        habían sido importantes para sus padres. En 1999, siendo aún religiosa, se recibió de
+        Profesora Nacional de Bellas Artes.
+      </p>
+
+      <h3 id="nombre">Recuperación de su nombre</h3>
+      <p class="text-justify">
+        En 2010 decidió recuperar su nombre de origen. Inició los trámites para obtener su DNI
+        original y la nulidad de la adopción y, tras años de procesos judiciales en el Juzgado de
+        San Isidro, obtuvo el documento como Jorgelina Paula Planas, el nombre que tenía de bebé: su
+        padre no había podido darle su apellido porque vivía en la clandestinidad, y luego fue
+        fusilado. Después debió actualizar toda su documentación y la de sus hijos (certificados de
+        nacimiento, títulos, registro de conducir, entre otros). Hoy firma su obra como Jorgelina
+        Paula Molina Planas.
+      </p>
+    </section>
+
+    <section class="bio__section" aria-labelledby="carrera">
+      <h2 id="carrera">Carrera artística</h2>
+      <figure class="thumb thumb--right">
+        <app-art-image
+          src="obras/madrehija"
+          alt="Composición en azules y turquesas con dos figuras entrelazadas."
+          sizes="(min-width: 48rem) 13rem, 90vw"
+        />
+        <figcaption><em>Madre e hija</em> (2010), técnica mixta sobre tela.</figcaption>
+      </figure>
+      <p class="text-justify">
+        Su obra expresa el proceso de reencuentro y reconstrucción de su identidad, sus raíces y su
+        historia. Ha utilizado el
+        <app-wiki-link article="Collage">collage</app-wiki-link> como forma de unir «piezas sueltas»
+        y darles un sentido estético, y transitó de la figuración a la abstracción, con predominio
+        de colores saturados y vibrantes. Otra de sus series actuales es abstracta, en blanco y
+        negro, de líneas simples y arquitectónicas.
+      </p>
+      <p class="text-justify">
+        En 2012 comenzó la muestra <em>G.I.R. (Geografías Interiores Reconstrucción)</em>, que reúne
+        obras, archivos, fotografías, textos, cartas y documentos recopilados durante su búsqueda.
+        Fue expuesta en la Casa della Memoria de Roma, el Museo de San Fernando, la Casa de la
+        Memoria de Pilar, la Casa de San Ginés, la
+        <app-wiki-link article="Biblioteca_Nacional_Mariano_Moreno"
+          >Biblioteca Nacional</app-wiki-link
+        >
+        y el Palacio Otamendi de San Fernando, y fue presentada en una conferencia en la
+        <app-wiki-link article="Universidad_de_Limoges">Universidad de Limoges</app-wiki-link>
+        (Francia). La instalación <em>Juguetes</em>, parte de la muestra, se exhibió en la
+        Biblioteca Nacional entre septiembre de 2021 y marzo de 2022.
+      </p>
+    </section>
+
+    <section class="bio__section" aria-labelledby="docencia">
+      <h2 id="docencia">Docencia</h2>
+      <figure class="thumb thumb--right">
+        <app-art-image
+          src="familia/jpmp"
+          alt="Retrato de una mujer frente a una pintura de colores vibrantes."
+          sizes="(min-width: 48rem) 12rem, 90vw"
+        />
+        <figcaption>La artista frente a una de sus obras.</figcaption>
+      </figure>
+      <p class="text-justify">
+        Dio clases y talleres en colegios primarios, secundarios y terciarios. Desde 2006 dirige su
+        propio taller de arte, JPMP, y desde marzo de 2020, con el comienzo de la pandemia, también
+        dicta talleres online. En 2022 dio talleres online para el Liceo François Truffaut, en
+        Francia, con la temática «El poder del arte».
+      </p>
+    </section>
+
+    <section class="bio__section" aria-labelledby="vease">
+      <h2 id="vease">Véase también</h2>
+      <ul class="bio__list">
+        <li><a routerLink="/obras">Obras</a>: galería y catálogo de su obra.</li>
+        <li>
+          <a routerLink="/muestras">Muestras</a>: imágenes de la muestra G.I.R. y otras
+          exposiciones.
+        </li>
+        <li>
+          <a routerLink="/taller">Taller de arte JPMP</a>: clases para niños, jóvenes y adultos.
+        </li>
+      </ul>
+    </section>
+
+    <section class="bio__section" aria-labelledby="enlaces">
+      <h2 id="enlaces">Enlaces externos</h2>
+      <ul class="bio__list">
+        <li>
+          <a [href]="site.catalogUrl" target="_blank" rel="noopener noreferrer"
+            >Catálogo de obra<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a
+          >
+          (PDF en Google Drive).
+        </li>
+        @for (social of socials; track social.name) {
+          <li>
+            <a [href]="social.url" target="_blank" rel="noopener noreferrer me"
+              >{{ social.name
+              }}<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a
+            >
+          </li>
+        }
+        <li>
+          <a [href]="site.linktreeUrl" target="_blank" rel="noopener noreferrer"
+            >Todas sus redes<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a
+          >
+          (Linktree).
+        </li>
+      </ul>
+    </section>
+  }
+</article>
