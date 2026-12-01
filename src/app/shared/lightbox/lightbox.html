@@ -1,0 +1,65 @@
+<!--
+  El (click) en el <dialog> sólo cierra al tocar el fondo (atajo de mouse/táctil).
+  Con teclado: Escape (nativo) o el botón «Cerrar visor».
+-->
+<!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  class="lightbox"
+  [attr.aria-label]="label()"
+  (click)="onDialogClick($event)"
+  (keydown)="onKeydown($event)"
+  (close)="onClose()"
+>
+  @if (current(); as item) {
+    <figure class="lightbox__figure">
+      <!-- Se recrea la imagen al cambiar de ítem (NgOptimizedImage no admite cambiar ngSrc). -->
+      @for (it of [item]; track it.key) {
+        <app-art-image
+          class="lightbox__image"
+          [src]="it.key"
+          [alt]="it.alt"
+          fit="contain"
+          loading="eager"
+          sizes="100vw"
+        />
+      }
+      <figcaption class="lightbox__caption" aria-live="polite">
+        @if (item.caption) {
+          <span>{{ item.caption }}</span>
+        }
+        @if (items().length > 1) {
+          <span class="lightbox__counter">{{ index() + 1 }} de {{ items().length }}</span>
+        }
+      </figcaption>
+    </figure>
+  }
+
+  <button
+    type="button"
+    class="lightbox__btn lightbox__close"
+    (click)="close()"
+    aria-label="Cerrar visor"
+  >
+    <app-icon name="close" />
+  </button>
+
+  @if (items().length > 1) {
+    <button
+      type="button"
+      class="lightbox__btn lightbox__prev"
+      (click)="step(-1)"
+      aria-label="Imagen anterior"
+    >
+      <app-icon name="prev" />
+    </button>
+    <button
+      type="button"
+      class="lightbox__btn lightbox__next"
+      (click)="step(1)"
+      aria-label="Imagen siguiente"
+    >
+      <app-icon name="next" />
+    </button>
+  }
+</dialog>

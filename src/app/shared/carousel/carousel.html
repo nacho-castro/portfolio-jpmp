@@ -1,0 +1,57 @@
+<section class="carousel" aria-roledescription="carrusel" [attr.aria-label]="label()">
+  <div class="carousel__viewport" [attr.aria-live]="rotating() ? 'off' : 'polite'">
+    @for (slide of slides(); track slide.key; let i = $index) {
+      <div
+        class="carousel__slide"
+        [class.is-active]="i === active()"
+        role="group"
+        aria-roledescription="diapositiva"
+        [attr.aria-label]="i + 1 + ' de ' + slides().length"
+        [attr.aria-hidden]="i !== active()"
+      >
+        @if (loaded().has(i)) {
+          <app-art-image
+            [src]="slide.key"
+            [alt]="slide.alt"
+            [priority]="i === 0"
+            fit="cover"
+            [position]="slide.position"
+            sizes="100vw"
+          />
+        }
+        @if (slide.caption) {
+          <p class="carousel__caption">{{ slide.caption }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="carousel__controls">
+    <button
+      type="button"
+      class="carousel__btn"
+      (click)="togglePlay()"
+      [attr.aria-label]="playing() ? 'Detener presentación' : 'Iniciar presentación'"
+    >
+      <app-icon [name]="playing() ? 'pause' : 'play'" />
+    </button>
+    <button type="button" class="carousel__btn" (click)="prev()" aria-label="Obra anterior">
+      <app-icon name="prev" />
+    </button>
+    <div class="carousel__dots">
+      @for (slide of slides(); track slide.key; let i = $index) {
+        <button
+          type="button"
+          class="carousel__dot"
+          [class.is-active]="i === active()"
+          (click)="goTo(i)"
+          [attr.aria-label]="'Mostrar obra ' + (i + 1)"
+          [attr.aria-current]="i === active() ? 'true' : null"
+        ></button>
+      }
+    </div>
+    <button type="button" class="carousel__btn" (click)="next()" aria-label="Obra siguiente">
+      <app-icon name="next" />
+    </button>
+  </div>
+</section>

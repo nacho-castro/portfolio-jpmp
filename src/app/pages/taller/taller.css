@@ -1,0 +1,70 @@
+.taller-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.taller-hero__img {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.info {
+  max-inline-size: 48rem;
+  margin-block: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.info h2 {
+  margin-block-start: 0;
+}
+
+.features {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1.75rem;
+  padding-inline-start: 1.25rem;
+}
+
+.talleres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+}
+
+.taller {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.taller__img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden; /* sin esto, una imagen cuadrada estira la caja */
+}
+
+.taller__body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.taller__body h3 {
+  margin-block: 0 0.75rem;
+}
+
+.taller__body p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+@media (max-width: 47.99rem) {
+  .taller-hero {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,124 @@
+:host {
+  display: block;
+}
+
+.carousel {
+  position: relative;
+}
+
+.carousel__viewport {
+  position: relative;
+  /* Banda baja: depende del ancho y del alto de pantalla para que el titular de la
+     artista quede visible junto al carrusel sin hacer scroll. */
+  block-size: clamp(11rem, min(30vw, 36svh), 22rem);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.carousel__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.carousel__slide.is-active {
+  opacity: 1;
+}
+
+.carousel__slide app-art-image {
+  block-size: 100%;
+}
+
+.carousel__caption {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  margin: 0;
+  padding: 2.5rem 16rem 1rem var(--gutter);
+  inline-size: 100%;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.65));
+  color: #fff;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+}
+
+.carousel__controls {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-end: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.carousel__btn {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.carousel__btn:hover {
+  background: rgb(0 0 0 / 0.08);
+}
+
+.carousel__dots {
+  display: flex;
+}
+
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: '';
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border: 2px solid var(--color-text);
+  border-radius: 999px;
+  transition:
+    background-color 0.2s,
+    inline-size 0.2s;
+}
+
+.carousel__dot.is-active::before {
+  inline-size: 1.25rem;
+  background: var(--color-text);
+}
+
+@media (max-width: 40rem) {
+  /* En la banda angosta del celular el epígrafe taparía la obra (el alt la sigue describiendo). */
+  .carousel__caption {
+    display: none;
+  }
+
+  .carousel__controls {
+    inset-block-end: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__slide,
+  .carousel__dot::before {
+    transition: none;
+  }
+}

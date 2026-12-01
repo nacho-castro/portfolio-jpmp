@@ -1,0 +1,285 @@
+/* ==========================================================================
+   JPMP · Estilos globales
+   Sin frameworks CSS: tokens + utilidades mínimas. Se cargan como estilos del
+   componente raíz (sin encapsulación) para que queden en línea dentro del HTML
+   prerenderizado: cero CSS que bloquee el renderizado.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --color-text: #141414;
+  --color-muted: #555; /* 7.5:1 sobre blanco */
+  --color-bg: #fff;
+  --color-surface: #f5f4f1;
+  --color-border: #e4e2dd;
+  --color-border-strong: #b9b6af;
+  --color-focus: #1a56db;
+  --color-whatsapp: #128c4a; /* 4.6:1 con blanco */
+  --color-whatsapp-dark: #0b6b37;
+
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-serif:
+    'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman',
+    serif;
+
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --max-width: 72rem;
+  --radius: 1rem;
+  --radius-sm: 0.6rem;
+  --shadow: 0 12px 32px -12px rgb(0 0 0 / 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block-start: 5.5rem; /* compensa el header fijo */
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-inline-size: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+
+button {
+  font: inherit;
+}
+
+/* --- Layout ------------------------------------------------------------- */
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  margin-block-start: clamp(3rem, 8vw, 6rem);
+}
+
+.defer-render {
+  /* No se calcula layout/pintura de secciones fuera de pantalla hasta que se acercan:
+     menos trabajo en la carga inicial y las imágenes diferidas no compiten con el LCP. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
+
+.page-header {
+  padding-block: clamp(2rem, 6vw, 4rem) 1rem;
+}
+
+.prose {
+  max-inline-size: 68ch;
+}
+
+.lead {
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.text-justify,
+.prose p {
+  /* Justificado con guiones automáticos (lang="es-AR") para evitar huecos entre palabras. */
+  text-align: justify;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  text-wrap: wrap;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
+}
+
+.actions--center {
+  justify-content: center;
+  margin-block-start: 3rem;
+}
+
+/* --- Botones ------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 3rem;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid var(--color-text);
+  border-radius: 999px;
+  background: var(--color-text);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.btn:hover {
+  background: #fff;
+  color: var(--color-text);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.btn--outline:hover {
+  background: var(--color-text);
+  color: #fff;
+}
+
+.btn--sm {
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* --- Accesibilidad ------------------------------------------------------ */
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: #fff;
+  font-weight: 600;
+  translate: 0 -150%;
+}
+
+.skip-link:focus-visible {
+  translate: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Transición suave entre páginas (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+/* --- Shell de la app ----------------------------------------------------- */
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}

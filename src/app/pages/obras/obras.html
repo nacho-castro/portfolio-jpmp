@@ -1,0 +1,68 @@
+<div class="container">
+  <header class="page-header">
+    <p class="eyebrow">Colección</p>
+    <h1>Mis obras</h1>
+    <div class="prose">
+      <p class="lead">
+        En mis obras expreso mi proceso de reencuentro y reconstrucción de mi identidad, de mis
+        raíces y de mi historia de una forma plástica, pasando por diversos estilos y materiales
+        hasta encontrarme con mi verdadero nombre. Mi historia no ha sido lineal, sino que ha tenido
+        matices. Fui armando un rompecabezas con cada una de las piezas que estaban sueltas, y
+        personas que me he encontrado en el camino me han ayudado a reordenarlas. Es por eso que he
+        utilizado el collage como forma de unir esas piezas sueltas y darles un sentido estético. Mi
+        vida ha sido y continúa siendo una obra de arte en constante proceso de descubrimiento de mi
+        ser.
+      </p>
+      <p>
+        Mis obras han pasado de la figuración a la abstracción, en las que priman los colores
+        saturados y vibrantes, expresando vida, autenticidad, alegría y libertad. Otra de mis series
+        actuales son abstractas, en blanco y negro, sintéticas, de líneas simples y arquitectónicas;
+        son como planos vistos desde arriba, en donde hay un entrecruzamiento o superposición de
+        líneas y formas que se entrelazan, abriéndose al espacio e intercambiando movimientos,
+        silencios, quietud o vibraciones, simbolizando la vida en constante cambio.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn" [href]="site.catalogUrl" target="_blank" rel="noopener noreferrer">
+        <app-icon name="book" /> Ver catálogo completo
+        <span class="visually-hidden">(PDF en Google Drive, se abre en una pestaña nueva)</span>
+      </a>
+    </div>
+  </header>
+
+  @defer (on immediate; hydrate on viewport) {
+    <section aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="visually-hidden">Galería de obras</h2>
+      <ul class="gallery">
+        @for (obra of obras; track obra.image; let i = $index) {
+          <li>
+            <figure class="artwork defer-render">
+              <button type="button" class="artwork__zoom" (click)="lightbox.open(i)">
+                <span class="visually-hidden">Ampliar «{{ obra.title }}»: </span>
+                <app-art-image
+                  [src]="obra.image"
+                  [alt]="obra.alt"
+                  fit="contain"
+                  sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 92vw"
+                />
+              </button>
+              <figcaption class="artwork__caption">
+                <h3 class="artwork__title">{{ obra.title }}</h3>
+                <p>{{ obra.year }} · {{ obra.medium }}</p>
+                <p class="artwork__size">{{ obra.size }}</p>
+              </figcaption>
+            </figure>
+          </li>
+        }
+      </ul>
+      <app-lightbox #lightbox [items]="lightboxItems" label="Obras ampliadas" />
+    </section>
+  }
+
+  <p class="actions actions--center">
+    <a class="btn btn--outline" [href]="site.catalogUrl" target="_blank" rel="noopener noreferrer">
+      Ver más obras en el catálogo
+      <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+    </a>
+  </p>
+</div>
