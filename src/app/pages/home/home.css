@@ -2,12 +2,12 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 4rem);
-  padding-block: clamp(1.5rem, 4vw, 3rem) 0;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) 0;
 }
 
 .intro__photo {
-  inline-size: clamp(8rem, 22vw, 12.5rem);
+  inline-size: clamp(8rem, 16vw, 10.5rem);
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
@@ -15,15 +15,14 @@
 }
 
 .intro__text h1 {
-  margin-block: 0.25rem 1rem;
+  margin-block: 0.25rem 0.75rem;
+  font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.6rem);
 }
 
 .intro__quote {
-  margin: 0 0 1.75rem;
-  padding-inline-start: 1.25rem;
-  border-inline-start: 3px solid var(--color-text);
+  margin: 0 0 1.5rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.15rem);
   font-style: italic;
   line-height: 1.6;
 }
@@ -134,14 +133,12 @@
   }
 
   .intro__photo {
-    inline-size: 7rem;
+    inline-size: 6.5rem;
   }
 
   .intro__quote {
     margin-block-end: 1.25rem;
-    padding-inline-start: 0;
-    border-inline-start: 0;
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   .cards {
@@ -153,7 +150,7 @@
   }
 
   .card__title {
-    font-size: 1.2rem;
+    font-size: 1.125rem;
   }
 
   .intro .actions {
