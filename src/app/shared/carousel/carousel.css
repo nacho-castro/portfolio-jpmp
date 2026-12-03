@@ -10,7 +10,7 @@
   position: relative;
   /* Banda baja: depende del ancho y del alto de pantalla para que el titular de la
      artista quede visible junto al carrusel sin hacer scroll. */
-  block-size: clamp(11rem, min(30vw, 36svh), 22rem);
+  block-size: clamp(9rem, min(25vw, 30svh), 18rem);
   overflow: hidden;
   background: var(--color-surface);
 }
@@ -119,18 +119,8 @@
     display: none;
   }
 
-  /* En celular el carrusel deja de ir de borde a borde: respeta el margen lateral. */
-  .carousel {
-    margin: 1rem var(--gutter) 0;
-  }
-
-  .carousel__viewport {
-    border-radius: var(--radius-sm);
-  }
-
   .carousel__controls {
     inset-block-end: 0.25rem;
-    inset-inline-end: 0.5rem;
   }
 }
 
