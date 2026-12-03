@@ -128,12 +128,32 @@
   .intro {
     grid-template-columns: 1fr;
     justify-items: center;
+    gap: 1.25rem;
+    padding-block-start: 1.75rem;
     text-align: center;
   }
 
+  .intro__photo {
+    inline-size: 7rem;
+  }
+
   .intro__quote {
+    margin-block-end: 1.25rem;
     padding-inline-start: 0;
     border-inline-start: 0;
+    font-size: 1rem;
+  }
+
+  .cards {
+    gap: 1rem;
+  }
+
+  .card__body {
+    padding: 1rem 1.1rem;
+  }
+
+  .card__title {
+    font-size: 1.2rem;
   }
 
   .intro .actions {

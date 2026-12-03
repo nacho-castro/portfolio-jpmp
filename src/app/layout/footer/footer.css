@@ -68,3 +68,17 @@
   color: var(--color-muted);
   font-size: 0.9rem;
 }
+
+@media (max-width: 47.99rem) {
+  .footer {
+    padding-block-start: 2.25rem;
+  }
+
+  .footer__grid {
+    gap: 1.5rem;
+  }
+
+  .footer__name {
+    font-size: 1.15rem;
+  }
+}

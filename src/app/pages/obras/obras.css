@@ -69,3 +69,17 @@
     scale: none;
   }
 }
+
+@media (max-width: 47.99rem) {
+  .gallery {
+    margin-block-start: 1.75rem;
+  }
+
+  .artwork__zoom {
+    padding: 1rem;
+  }
+
+  .artwork__title {
+    font-size: 1.1rem;
+  }
+}

@@ -35,7 +35,7 @@
   inset-inline-start: 0;
   inset-block-end: 0;
   margin: 0;
-  padding: 2.5rem 16rem 1rem var(--gutter);
+  padding: 2.5rem 11rem 1rem var(--gutter);
   inline-size: 100%;
   background: linear-gradient(transparent, rgb(0 0 0 / 0.65));
   color: #fff;
@@ -44,34 +44,42 @@
   font-size: clamp(0.95rem, 1.6vw, 1.15rem);
 }
 
+/* Controles discretos: sin fondo, en blanco con sombra suave y semitransparentes;
+   se aclaran al pasar el mouse o al navegar con teclado. */
 .carousel__controls {
   position: absolute;
-  inset-block-end: 0.75rem;
+  inset-block-end: 0.5rem;
   inset-inline-end: var(--gutter);
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.85);
-  backdrop-filter: blur(6px);
+  gap: 0.125rem;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.carousel:hover .carousel__controls,
+.carousel__controls:focus-within {
+  opacity: 1;
 }
 
 .carousel__btn {
   display: grid;
   place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--color-text);
-  font-size: 0.95rem;
+  color: inherit;
+  font-size: 0.7rem;
   cursor: pointer;
 }
 
 .carousel__btn:hover {
-  background: rgb(0 0 0 / 0.08);
+  background: rgb(255 255 255 / 0.15);
 }
 
 .carousel__dots {
@@ -81,8 +89,8 @@
 .carousel__dot {
   display: grid;
   place-items: center;
-  inline-size: 1.75rem;
-  block-size: 2.75rem;
+  inline-size: 1.5rem; /* mínimo de 24px para el área táctil (WCAG 2.5.8) */
+  block-size: 1.75rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -91,18 +99,18 @@
 
 .carousel__dot::before {
   content: '';
-  inline-size: 0.6rem;
-  block-size: 0.6rem;
-  border: 2px solid var(--color-text);
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
   border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
   transition:
     background-color 0.2s,
     inline-size 0.2s;
 }
 
 .carousel__dot.is-active::before {
-  inline-size: 1.25rem;
-  background: var(--color-text);
+  inline-size: 0.875rem;
+  background: #fff;
 }
 
 @media (max-width: 40rem) {
@@ -111,13 +119,24 @@
     display: none;
   }
 
+  /* En celular el carrusel deja de ir de borde a borde: respeta el margen lateral. */
+  .carousel {
+    margin: 1rem var(--gutter) 0;
+  }
+
+  .carousel__viewport {
+    border-radius: var(--radius-sm);
+  }
+
   .carousel__controls {
-    inset-block-end: 0.5rem;
+    inset-block-end: 0.25rem;
+    inset-inline-end: 0.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .carousel__slide,
+  .carousel__controls,
   .carousel__dot::before {
     transition: none;
   }

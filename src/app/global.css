@@ -24,7 +24,8 @@
     'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman',
     serif;
 
-  --gutter: clamp(1rem, 4vw, 2rem);
+  /* Margen lateral: generoso también en celular (~26px a 375px de ancho). */
+  --gutter: clamp(1.5rem, 7vw, 2.5rem);
   --max-width: 72rem;
   --radius: 1rem;
   --radius-sm: 0.6rem;
@@ -74,11 +75,11 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  font-size: clamp(1.75rem, 1.2rem + 3vw, 3.25rem);
 }
 
 h2 {
-  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.1rem);
+  font-size: clamp(1.35rem, 1.05rem + 1.6vw, 2.1rem);
 }
 
 h3 {
@@ -282,4 +283,39 @@ main {
 
 main:focus {
   outline: none;
+}
+
+/* --- Celular: tipografía y controles más contenidos ---------------------- */
+
+@media (max-width: 47.99rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+  }
+
+  .page-header {
+    padding-block: 1.75rem 0.5rem;
+  }
+
+  .btn {
+    min-block-size: 2.75rem;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .btn--sm {
+    padding: 0.45rem 1rem;
+    font-size: 0.9rem;
+  }
 }
